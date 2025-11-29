@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Uploaded Projects</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #95c11e;
+      padding: 20px;
+    }
+    .project-card {
+      background: #222;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 5px solid #95c11e;
+      border-radius: 10px;
+    }
+    h1 {
+      margin: 0;
+    color: #fff;
+    font-size: 46px;
+    padding-bottom: 15px;
+    text-decoration: underline;/* Align with the image */
+    text-align: center;
+    }
+    nav {
+        margin-top: 10px;
+    display: flex;
+    margin-bottom: 31px;
+    justify-content: center;
+    }
+    header{
+        justify-content: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 18px;
+    }
+    a {
+      color: #00d9ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+    <header>
+  <h1>Uploaded Student Projects</h1>
+  <nav>
+    <a href="insert.html#page1">HOME</a>
+    <a href="GETTINGSTARTED.html">GETTING STARTED</a>
+    <a href="upload.html">UPLOAD</a>
+    <a href="FAQs.html">FAQs</a> 
+    
+    </nav>
+</header>
+  <div id="projectList"></div>
+
+  <script>
+    const projectList = document.getElementById("projectList");
+    const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+    if (projects.length === 0) {
+      projectList.innerHTML = "<p>No projects uploaded yet.</p>";
+    } else {
+      projects.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.innerHTML = `
+          <h2>${p.projectName}</h2>
+          <p><strong>Category:</strong> ${p.projectCategory}</p>
+          <p><strong>Description:</strong> ${p.projectDescription}</p>
+          <p><strong>GitHub:</strong> <a href="${p.githubLink}" target="_blank">${p.githubLink}</a></p>
+          <p><strong>Department:</strong> ${p.department} | <strong>Section:</strong> ${p.section}</p>
+          <p><strong>Roll No:</strong> ${p.rollNo}</p>
+          <p><strong>Date:</strong> ${p.uploadDate}</p>
+        `;
+        projectList.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
